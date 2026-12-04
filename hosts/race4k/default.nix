@@ -12,7 +12,7 @@
   services.ansync = {
     enable = true;
     user = config.user.username;
-    package = inputs.ansync.packages.${pkgs.system}.default;
+    package = inputs.ansync.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
   # Prioritize performance over efficiency
   powerManagement.cpuFreqGovernor = "performance";
@@ -74,7 +74,6 @@
   services.xserver.videoDrivers = pkgs.lib.optionals (
     pkgs.stdenv.buildPlatform.isLinux && config.gui.enable
   ) [ "nvidia" ];
-  services.displayManager.gdm.wayland = true;
 
   # Ethernet
   boot.extraModulePackages = with config.boot.kernelPackages; [ r8125 ];
@@ -103,14 +102,29 @@
       "nvidia_drm.fbdev=1"
       "module_blacklist=amdgpu,radeon"
       "pcie_aspm=off"
+      # EAC Linux v2 boot requirements (checked on the cmdline)
+      "lockdown=integrity"
+      "sysctl.kernel.kexec_load_disabled=1"
+      "iommu.passthrough=0"
     ];
     kernelPatches = [
       {
         name = "mt7925-bt-slpprot-fix";
         patch = ./mt7925-bt-slpprot.patch;
       }
+      {
+        # nixpkgs kernels ship without the lockdown LSM.
+        # MODULE_SIG stays off: lockdown would otherwise reject the unsigned nvidia/r8125 modules.
+        name = "lockdown-lsm";
+        patch = null;
+        structuredExtraConfig = with pkgs.lib.kernel; {
+          SECURITY_LOCKDOWN_LSM = yes;
+          SECURITY_LOCKDOWN_LSM_EARLY = yes;
+        };
+      }
     ];
   };
+  security.lsm = pkgs.lib.mkBefore [ "lockdown" ];
   hardware = {
     nvidia-container-toolkit.enable = true;
     nvidia = {

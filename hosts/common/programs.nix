@@ -21,6 +21,7 @@ in
     dconf.enable = (isLinux && gui.enable);
     virt-manager.enable = (isLinux && gui.enable);
     xwayland.enable = (isLinux && gui.enable);
+    appimage.enable = (isLinux && gui.enable);
     nh = lib.mkIf user.enableHM {
       enable = true;
       flake = "/etc/nixos";
