@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1783410493,
-        "narHash": "sha256-YtigZGFZz6uQnkrijeiid0bT4mc+DGA4bDXIo5ytdhU=",
+        "lastModified": 1796417556,
+        "narHash": "sha256-kgXAlwXkizIkKmGIpDWHv9CimTVA0sm3a4ezcYOG3Ds=",
         "owner": "SergioRibera",
         "repo": "niri",
-        "rev": "5e957a4e3e35111bd7823314bc1954cb56f2b217",
+        "rev": "5ff7353b98505f9a5f0173e7637d3e4a3a0c9175",
         "type": "github"
       },
       "original": {

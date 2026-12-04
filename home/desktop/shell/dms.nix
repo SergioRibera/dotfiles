@@ -66,8 +66,8 @@ in
             src = pkgs.fetchFromGitHub {
               owner = "LuckShiba";
               repo = "DmsDockerManager";
-              rev = "v1.2.0";
-              sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
+              rev = "v1.4.0";
+              sha256 = "sha256-6S78NAbcrHifUe+UMtHS9+dyR/eE/SCs0R6H0oeaERo=";
             };
           };
           Ansync.src = pluginFromRepo "Ansync";
