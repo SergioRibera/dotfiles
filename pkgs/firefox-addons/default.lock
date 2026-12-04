@@ -2,10 +2,10 @@
   {
     "slug": "vimium-ff",
     "name": "Vimium",
-    "version": "2.2.1",
+    "version": "2.4.2",
     "addonId": "{d7742d87-e61d-4b78-b8a1-b469842139fa}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4458679/vimium_ff-2.2.1.xpi",
-    "sha256": "sha256:9061c7515114a78dcddadbbfde9e77120975140337d1b28695e303ceedaf6182",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4717567/vimium_ff-2.4.2.xpi",
+    "sha256": "sha256:131e2a67580e7ae9125ab19781159e61409fac47b441fc2782aab76396ead196",
     "homepage": "https://github.com/philc/vimium",
     "description": "The Hacker's Browser. Vimium provides keyboard shortcuts for navigation and control in the spirit of Vim.",
     "license": "MIT"
@@ -24,21 +24,21 @@
   {
     "slug": "malwarebytes",
     "name": "Malwarebytes Browser Guard",
-    "version": "3.0.18",
+    "version": "3.3.11",
     "addonId": "{242af0bb-db11-4734-b7a0-61cb8a9b20fb}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4480102/malwarebytes-3.0.18.xpi",
-    "sha256": "sha256:d061caead81c059aa7fe4fd6f2678d2c3956fe5c67374b3b1d78744a782130ab",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5337475/malwarebytes-3.3.11.xpi",
+    "sha256": "sha256:f61a797c9f72e87adfb0476361a468dfc5cff03a351713ab086782417157f00c",
     "homepage": "https://www.malwarebytes.com",
-    "description": "The fastest and safest web browsing experience. Secure your privacy by blocking trackers, blocking ads, and blocking malicious content.",
+    "description": "Fast and safe browsing that protects your privacy. Block trackers, ads, phishing, and malicious content—so you stay secure and in control.",
     "license": null
   },
   {
     "slug": "ublock-origin",
     "name": "uBlock Origin",
-    "version": "1.63.2",
+    "version": "1.77.4",
     "addonId": "uBlock0@raymondhill.net",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4458450/ublock_origin-1.63.2.xpi",
-    "sha256": "sha256:d93176cef4dc042e41ba500aa2a90e5d57b5be77449cbd522111585e3a0cd158",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi",
+    "sha256": "sha256:5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a",
     "homepage": "https://github.com/gorhill/uBlock#ublock-origin",
     "description": "Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.",
     "license": "GPL-3.0-only"
@@ -46,10 +46,10 @@
   {
     "slug": "refined-github-",
     "name": "Refined GitHub",
-    "version": "25.4.8",
+    "version": "26.11.6",
     "addonId": "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4470107/refined_github-25.4.8.xpi",
-    "sha256": "sha256:4e07f83622497c5ea1e2fb39f94d910233cdf467a562df4b37dc39adea6fba47",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5216077/refined_github-26.11.6.xpi",
+    "sha256": "sha256:877286e8034e868ba79b325195dbd7ddea9726dcb326568f1c656d057ae83fff",
     "homepage": "https://github.com/refined-github/refined-github",
     "description": "Simplifies the GitHub interface and adds many useful features.",
     "license": "MIT"
@@ -68,10 +68,10 @@
   {
     "slug": "auto-tab-discard",
     "name": "Auto Tab Discard",
-    "version": "0.6.7",
+    "version": "0.7.7",
     "addonId": "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4045009/auto_tab_discard-0.6.7.xpi",
-    "sha256": "sha256:89e59b8603c444258c89a507d7126be52ad7a35e4f7b8cfbca039b746f70b5d5",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5111461/auto_tab_discard-0.7.7.xpi",
+    "sha256": "sha256:cdd4d4467e7e091469f6edad0213461d90736f6e7fc8234666525cca763753c3",
     "homepage": "https://webextension.org/listing/tab-discard.html",
     "description": "Increase browser speed and reduce memory load and when you have numerous open tabs.",
     "license": "MPL-2.0"
@@ -90,10 +90,10 @@
   {
     "slug": "adaptive-tab-bar-colour",
     "name": "Adaptive Tab Bar Color",
-    "version": "2.4",
+    "version": "4.4.0",
     "addonId": "ATBC@EasonWong",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4465446/adaptive_tab_bar_colour-2.4.xpi",
-    "sha256": "sha256:4ec405a048118fc6daa6df0f022f7578578803361db97276881faa840543cf85",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5255564/adaptive_tab_bar_colour-4.4.0.xpi",
+    "sha256": "sha256:50aa38291f22e9aa3aa40b783379fc7ee686263edf6eae3b22f1d23c8724954b",
     "homepage": "https://addons.mozilla.org/en-US/firefox/addon/adaptive-tab-bar-colour/",
     "description": "Changes the color of Firefox theme to match the website’s appearance.",
     "license": "MIT"
@@ -101,12 +101,12 @@
   {
     "slug": "bitwarden-password-manager",
     "name": "Bitwarden Password Manager",
-    "version": "2025.4.0",
+    "version": "2026.11.0",
     "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4484791/bitwarden_password_manager-2025.4.0.xpi",
-    "sha256": "sha256:643cb6fd7b9d1b209f82ca552342390a45c3edc94645cb049e49d016ee28b63c",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5278513/bitwarden_password_manager-2026.11.0.xpi",
+    "sha256": "sha256:607d6433d9de151a4c51135ad9e70882460d0e0493a9b585f15a9848d5f10b97",
     "homepage": "https://bitwarden.com",
-    "description": "At home, at work, or on the go, Bitwarden easily secures all your passwords, passkeys, and sensitive information.",
-    "license": "GPL-3.0-only"
+    "description": "Securely store, share, and autofill passwords and passkeys anywhere.",
+    "license": null
   }
 ]
