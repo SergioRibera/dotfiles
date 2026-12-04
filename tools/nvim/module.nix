@@ -17,11 +17,6 @@ in
   viAlias = true;
   vimAlias = true;
   enableMan = false;
-  package = pkgs.neovim-unwrapped.overrideAttrs (
-    attrs: prev: {
-      postBuild = "rm -rf $out/share/applications";
-    }
-  );
 
   # Packages
   extraPackages =
@@ -161,5 +156,5 @@ in
       gui
       ;
   };
-  extraPlugins = with inputs.self.packages.${pkgs.system}; [ nvim-codeshot ];
+  extraPlugins = with inputs.self.packages.${pkgs.stdenv.hostPlatform.system}; [ nvim-codeshot ];
 }

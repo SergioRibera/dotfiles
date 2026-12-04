@@ -6,11 +6,7 @@
 }:
 let
   inherit (config) shell user;
-  nuPkg = (
-    pkgs.nushell.overrideAttrs (prev: {
-      doCheck = false;
-    })
-  );
+  nuPkg = pkgs.nushell;
 in
 {
   system.userActivationScripts.nushell.text =
@@ -38,6 +34,7 @@ in
       envFile.source = ./env.nu;
       shellAliases = shell.aliases;
       package = nuPkg;
+      loadSessionVariables = true;
     };
   };
 }
