@@ -30,9 +30,9 @@ with pkgs.stdenv.buildPlatform;
     avahi = lib.mkIf config.gui.enable {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        addresses = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
       };
     };
     udisks2.enable = lib.mkIf config.gui.enable true;
@@ -43,15 +43,15 @@ with pkgs.stdenv.buildPlatform;
     };
     ratbagd.enable = lib.mkIf config.gui.enable true;
     fstrim.enable = true;
-    journald.extraConfig = ''
-      SystemMaxUse=500M
-      RuntimeMaxUse=10M
-    '';
+    journald.settings.Journal = {
+      SystemMaxUse = "500M";
+      RuntimeMaxUse = "10M";
+    };
     gnome.gnome-keyring.enable = (isLinux && config.gui.enable);
     dbus = {
       enable = true;
       implementation = "dbus";
-      packages = [ pkgs.gcr ];
+      packages = [ pkgs.gcr_3 ];
     };
 
     qemuGuest.enable = lib.mkDefault (isLinux && config.gui.enable);

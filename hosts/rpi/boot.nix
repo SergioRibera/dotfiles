@@ -16,7 +16,6 @@ in
     ];
 
     initrd = {
-      systemd.enable = lib.mkDefault true;
       supportedFilesystems = [ "ntfs" ];
     };
 

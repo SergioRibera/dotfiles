@@ -36,7 +36,6 @@ in
       ) wm.screens);
 
     initrd = {
-      verbose = lib.mkDefault false;
       supportedFilesystems = lib.mkDefault [ "ntfs" ];
     };
 

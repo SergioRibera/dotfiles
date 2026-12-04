@@ -48,6 +48,7 @@ in
 
         home = {
           pointerCursor = lib.mkIf (isLinux && gui.enable) {
+            enable = true;
             gtk.enable = true;
             name = gui.cursor.name;
             package = gui.cursor.package;

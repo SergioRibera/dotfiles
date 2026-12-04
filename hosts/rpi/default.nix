@@ -1,7 +1,7 @@
 { modulesPath, ... }:
 {
   imports = [
-    "${modulesPath}/installer/sd-card/sd-image-raspberrypi.nix"
+    "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ./boot.nix
   ];
 
@@ -31,6 +31,8 @@
       "networkmanager"
     ];
   };
+
+  boot.zfs.forceImportRoot = false;
 
   # No secrets on headless rpi build
   age.secrets = { };
