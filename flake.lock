@@ -533,6 +533,27 @@
     },
     "nix-bundle-app_2": {
       "inputs": {
+        "nixpkgs": [
+          "sendling",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794688283,
+        "narHash": "sha256-dBnniywxSRAtWvbyYyToGNIZghqUrLBnvT7mdo85V+s=",
+        "owner": "SergioRibera",
+        "repo": "nix-bundle-app",
+        "rev": "ff522efcbc34c9114016ecc4374803baf65ea89d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SergioRibera",
+        "repo": "nix-bundle-app",
+        "type": "github"
+      }
+    },
+    "nix-bundle-app_3": {
+      "inputs": {
         "flake-utils": [
           "sss",
           "flake-utils"
@@ -681,6 +702,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1791956154,
+        "narHash": "sha256-jBYGPi4udQ9uo4KQp9m2J0546nJVQitG15gvZSaVVAs=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1727348695,
         "narHash": "sha256-J+PeFKSDV+pHL7ukkfpVzCOO7mBSrrpJ3svwBFABbhI=",
         "owner": "nixos",
@@ -741,6 +778,7 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "rust-overlay": "rust-overlay_2",
+        "sendling": "sendling",
         "sss": "sss",
         "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
@@ -805,6 +843,27 @@
         "type": "github"
       }
     },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
+          "sendling",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793000331,
+        "narHash": "sha256-6sLQgHX/V/yF8VrhmsJroujeRua1GY3nDTEpnY7tHF4=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "0d0575988e4bb9ebc4cf1afb1cec1ceac0b5914e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
     "scenefx": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -828,6 +887,29 @@
         "type": "github"
       }
     },
+    "sendling": {
+      "inputs": {
+        "flake-utils": [
+          "fu"
+        ],
+        "nix-bundle-app": "nix-bundle-app_2",
+        "nixpkgs": "nixpkgs_2",
+        "rust-overlay": "rust-overlay_3"
+      },
+      "locked": {
+        "lastModified": 1796173057,
+        "narHash": "sha256-t1lvvFbGyIhoRUfoRDLj6Vaus0Ejka7UzO1bC3hbGZg=",
+        "owner": "SergioRibera",
+        "repo": "sendling",
+        "rev": "44f41952022f27ee4384255d8ef52fed6242e294",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SergioRibera",
+        "repo": "sendling",
+        "type": "github"
+      }
+    },
     "sss": {
       "inputs": {
         "crane": [
@@ -839,7 +921,7 @@
         "flake-utils": [
           "fu"
         ],
-        "nix-bundle-app": "nix-bundle-app_2",
+        "nix-bundle-app": "nix-bundle-app_3",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -971,7 +1053,7 @@
     },
     "zen-browser": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1727721329,

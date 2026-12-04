@@ -38,9 +38,25 @@ with pkgs;
       };
     };
 
+    # The flake's `sendling` package ships the binary only; named after the
+    # app id so Wayland matches the window to it
+    xdg.desktopEntries."rs.sergioribera.sendling" = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && config.gui.enable) {
+      name = "Sendling";
+      genericName = "Quick Share";
+      exec = "sendling %F";
+      icon = "${inputs.sendling}/design/logo/kit/export/app-icon.png";
+      categories = [
+        "Network"
+        "FileTransfer"
+      ];
+    };
+
     home.packages = [
       # self overlay
       simple-commits
+    ]
+    ++ lib.optionals config.gui.enable [
+      inputs.sendling.packages.${pkgs.stdenv.hostPlatform.system}.sendling
     ]
     ++ lib.optionals (config.gui.enable && hostName == "race4k") [
       # Social

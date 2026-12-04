@@ -101,6 +101,11 @@
       url = "github:sbbw-widgets/ansync";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No nixpkgs follows: keeps the store paths CI pushed to cache.sergioribera.rs
+    sendling = {
+      url = "github:SergioRibera/sendling";
+      inputs.flake-utils.follows = "fu";
+    };
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
