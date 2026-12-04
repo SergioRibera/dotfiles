@@ -135,10 +135,10 @@
         finegrained = false;
       };
       forceFullCompositionPipeline = false;
-      # Switched to closed driver: open 595.71.05 has GSP RPC failures
-      # (rpcSendMessage 0x0000000f / API_GPU_ATTACHED_SANITY_CHECK) that
-      # cascade into libnvidia-eglcore abort → compositor freeze.
-      open = false;
+      # Open modules are required for EAC v2 (only signed nvidia build is open).
+      # 595.71.05 open had GSP RPC failures (rpcSendMessage 0x0000000f /
+      # API_GPU_ATTACHED_SANITY_CHECK) → compositor freeze; retrying on 620.
+      open = true;
       package = config.boot.kernelPackages.nvidiaPackages.production;
     };
     graphics = {
