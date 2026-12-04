@@ -39,14 +39,13 @@ in
         nixd
         # nil
         nodejs
-        wakatime-ls
         wakatime-cli
         slint-lsp
         taplo
         wgsl-analyzer
         bash-language-server
 
-        discord-presence
+        zed-discord-presence
       ];
       userKeymaps = (import ./keymaps.nix);
       userSettings = {

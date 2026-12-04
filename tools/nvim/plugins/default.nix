@@ -351,22 +351,10 @@ in
         };
       };
     treesitter =
-      let
-        treesitter-nu-grammar = pkgs.tree-sitter.buildGrammar {
-          language = "nu";
-          version = "0.0.0+rev=4c14962";
-          src = pkgs.fetchFromGitHub {
-            owner = "nushell";
-            repo = "tree-sitter-nu";
-            rev = "4c149627cc592560f77ead1c384e27ec85926407";
-            hash = "sha256-h02kb3VxSK/fxQENtj2yaRmAQ5I8rt5s5R8VrWOQWeo=";
-          };
-          meta.homepage = "https://github.com/nushell/tree-sitter-nu";
-        };
-      in
       {
         enable = true;
-        grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars ++ [ treesitter-nu-grammar ];
+        # allGrammars already ships nu
+        grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars;
         languageRegister.nu = "nu";
         lazyLoad = {
           enable = true;
