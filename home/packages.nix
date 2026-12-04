@@ -47,7 +47,6 @@ with pkgs;
       telegram-desktop
 
       # Work
-      slack
       figma-linux
       onlyoffice-desktopeditors
 
@@ -59,7 +58,7 @@ with pkgs;
       just
       android-tools
       mcp-nixos
-      inputs.codebase-mm-mcp.packages.${pkgs.system}.default
+      inputs.codebase-mm-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       # Js
       pnpm
@@ -138,7 +137,6 @@ with pkgs;
       heroic
       gamescope
       mangohud
-      inputs.hytale-launcher.packages.${pkgs.system}.hytale-launcher
     ];
   };
 }
