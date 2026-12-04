@@ -33,7 +33,7 @@ in
 {
   home-manager.users."${user.username}" = {
     home = lib.mkIf (gui.enable && user.enableHM && user.browser == "zen") {
-      packages = [ inputs.zen-browser.packages.${pkgs.system}.specific ];
+      packages = [ inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.specific ];
       file.".zen/default/chrome/userChrome.css".source = ./userChrome.css;
       file.".zen/profiles.ini".text = lib.generators.toINI { } {
         General = {

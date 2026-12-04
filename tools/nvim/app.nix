@@ -1,13 +1,13 @@
 {
   inputs,
   pkgs,
-  system ? pkgs.system,
+  system ? pkgs.stdenv.hostPlatform.system,
   complete ? true,
   ...
 }:
 let
   src = (
-    inputs.nixvim.legacyPackages.${pkgs.system}.makeNixvim (
+    inputs.nixvim.legacyPackages.${pkgs.stdenv.hostPlatform.system}.makeNixvim (
       import ./module.nix {
         inherit inputs pkgs;
         user = {

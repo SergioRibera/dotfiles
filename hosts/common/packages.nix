@@ -8,7 +8,7 @@
   environment.systemPackages =
     with pkgs;
     [
-      inputs.agenix.packages.${pkgs.system}.default
+      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       # Utils
       fd
       bat

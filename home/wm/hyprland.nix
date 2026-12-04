@@ -209,8 +209,8 @@ in
           "SUPER_SHIFT,Return,exec,${lib.concatStringsSep " " (terminal.command ++ terminal.privShell)}"
 
           "SUPER,E,exec,nautilus"
-          "SUPER,S,exec,${inputs.sss.packages.${pkgs.system}.default}/bin/sss --area -o raw | wl-copy"
-          "SUPER_SHIFT,S,exec,${inputs.sss.packages.${pkgs.system}.default}/bin/sss --area -o \"$HOME/Pictures/Screenshot/$(date '+%Y-%m-%d-%H%M%S')_sss.png\""
+          "SUPER,S,exec,${inputs.sss.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/sss --area -o raw | wl-copy"
+          "SUPER_SHIFT,S,exec,${inputs.sss.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/sss --area -o \"$HOME/Pictures/Screenshot/$(date '+%Y-%m-%d-%H%M%S')_sss.png\""
           "SUPER,ALT_S,exec,hyprshot --clipboard-only -m region"
           "SUPER_SHIFT,ALT_S,exec,hyprshot -m region -o ~/Pictures/Screenshot"
 

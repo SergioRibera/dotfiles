@@ -1,6 +1,6 @@
 { inputs, pkgs, ... }:
 let
-  nvim = inputs.nixvim.legacyPackages.${pkgs.system}.makeNixvim (
+  nvim = inputs.nixvim.legacyPackages.${pkgs.stdenv.hostPlatform.system}.makeNixvim (
     import ./module.nix {
       inherit inputs pkgs;
       user.username = "user";

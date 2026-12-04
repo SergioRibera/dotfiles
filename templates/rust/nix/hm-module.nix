@@ -19,7 +19,7 @@ let
       pkgs
       lib
       ;
-    system = pkgs.system;
+    system = pkgs.stdenv.hostPlatform.system;
   };
   cfgApp = config.programs.app;
   # Temp config

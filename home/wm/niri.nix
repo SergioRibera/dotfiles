@@ -41,8 +41,8 @@ in
 
       programs.niri = {
         enable = gui.enable && (builtins.elem "niri" wm.actives);
-        # package = inputs.niri.packages.${pkgs.system}.niri-stable;
-        package = inputs.niri-pkg.packages.${pkgs.system}.default.overrideAttrs (prev: {
+        # package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-stable;
+        package = inputs.niri-pkg.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (prev: {
           doCheck = false;
         });
         config = lib.mkForce (
@@ -216,7 +216,7 @@ in
                 "Mod+S" = dms-niri "screenshotWindow";
                 "Mod+Print" = dms-niri "screenshotWindow";
                 "Mod+Shift+S".action.spawn = [
-                  "${inputs.sss.packages.${pkgs.system}.default}/bin/sss"
+                  "${inputs.sss.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/sss"
                   "--area"
                 ];
 
