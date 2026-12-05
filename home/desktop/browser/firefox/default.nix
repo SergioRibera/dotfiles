@@ -156,6 +156,9 @@ in
           # Enable sidebar
           "sidebar.revamp" = true;
           "sidebar.verticalTabs" = true;
+          # Collapsed to icons, expands with tab titles on hover
+          "sidebar.visibility" = "expand-on-hover";
+          "sidebar.expandOnHover" = true;
           "browser.uiCustomization.state" = builtins.toJSON {
             placements = {
               nav-bar = [

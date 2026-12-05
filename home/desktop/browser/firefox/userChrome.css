@@ -19,7 +19,10 @@
 
 /* Sidebar Color */
 #sidebar-main {
-  min-width: 3vw;
+  /* px, not vw: on the rotated 1080px monitor 3vw was narrower than a tab */
+  --tab-collapsed-background-width: 44px;
+  --tab-collapsed-width: 56px;
+  min-width: 56px;
   background: var(--lwt-accent-color-inactive, var(--lwt-accent-color));
 }
 

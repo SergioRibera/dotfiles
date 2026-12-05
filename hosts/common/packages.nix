@@ -33,6 +33,8 @@
     ]
     ++ pkgs.lib.optionals (config.nvim.complete) [
       claude-code
+      gh
+      python3
       wrkflw
       dive
       wormhole-rs
