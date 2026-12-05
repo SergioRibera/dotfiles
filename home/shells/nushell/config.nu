@@ -86,20 +86,21 @@ $env.config = {
           pre_prompt: [ _direnv ]
       }
   }
-
-  keybindings: [
-    {
-      name: toggle_sudo
-      modifier: control
-      keycode: char_s
-      mode: [emacs vi_insert vi_normal]
-      event: {
-          send: executehostcommand
-          cmd: "let cmd = (commandline); commandline edit (if $cmd starts-with sudo { $cmd | str replace -r '^sudo ' '' } else { 'sudo ' ++ $cmd });"
-      }
-    }
-  ]
 }
+
+# Appended, not assigned: the default list holds Tab (completion_menu), Ctrl+R, F1...
+$env.config.keybindings ++= [
+  {
+    name: toggle_sudo
+    modifier: control
+    keycode: char_s
+    mode: [emacs vi_insert vi_normal]
+    event: {
+        send: executehostcommand
+        cmd: "let cmd = (commandline); commandline edit (if $cmd starts-with sudo { $cmd | str replace -r '^sudo ' '' } else { 'sudo ' ++ $cmd });"
+    }
+  }
+]
 
 source ./carapace.nu
 source ./ggit.nu
