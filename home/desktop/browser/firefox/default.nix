@@ -156,9 +156,9 @@ in
           # Enable sidebar
           "sidebar.revamp" = true;
           "sidebar.verticalTabs" = true;
-          # Collapsed to icons, expands with tab titles on hover
-          "sidebar.visibility" = "expand-on-hover";
-          "sidebar.expandOnHover" = true;
+          # expand-on-hover saved a 0px launcher width on Firefox 161 and hid the tabs
+          "sidebar.visibility" = "always-show";
+          "sidebar.expandOnHover" = false;
           "browser.uiCustomization.state" = builtins.toJSON {
             placements = {
               nav-bar = [
