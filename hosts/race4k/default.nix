@@ -7,6 +7,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./eac
   ];
 
   services.ansync = {
