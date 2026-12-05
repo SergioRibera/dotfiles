@@ -29,6 +29,14 @@ sidebar-main {
   min-width: var(--tab-collapsed-width, 50px) !important;
 }
 
+/* Resize handles: the launcher width is fixed and the tools are hidden.
+ * The tools splitter lives in sidebar-main's shadow DOM; userChrome.css is a
+ * user-origin sheet, so it still reaches it */
+#sidebar-launcher-splitter,
+#sidebar-tools-and-extensions-splitter {
+  display: none !important;
+}
+
 #vertical-tabs[visible] {
   /* A forced scrollbar ate the collapsed strip and clipped the tab icons */
   overflow: hidden;
