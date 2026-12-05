@@ -19,15 +19,19 @@
 
 /* Sidebar Color */
 #sidebar-main {
-  /* px, not vw: on the rotated 1080px monitor 3vw was narrower than a tab */
-  --tab-collapsed-background-width: 44px;
-  --tab-collapsed-width: 56px;
-  min-width: 56px;
+  /* No width here: Firefox measures the launcher from its content */
   background: var(--lwt-accent-color-inactive, var(--lwt-accent-color));
 }
 
+/* The launcher sizes to its content; with the tool buttons hidden only the
+ * overflowing tab list is left, which collapsed it to 24px and clipped the tabs */
+sidebar-main {
+  min-width: var(--tab-collapsed-width, 50px) !important;
+}
+
 #vertical-tabs[visible] {
-  overflow: scroll;
+  /* A forced scrollbar ate the collapsed strip and clipped the tab icons */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -39,6 +43,11 @@
 #tabbrowser-tabs[orient="vertical"] {
   max-height: 60dvh;
   overflow: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+}
+#tabbrowser-arrowscrollbox[orient="vertical"]::part(scrollbox) {
+  scrollbar-width: none;
 }
 #tabbrowser-tabs[orient="vertical"] {
   &[overflow]::after {
