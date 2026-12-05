@@ -15,6 +15,12 @@ with pkgs.stdenv.buildPlatform;
   environment.systemPackages = lib.mkIf config.gui.enable (with pkgs; [ catppuccin-sddm ]);
 
   systemd.network.wait-online.enable = !config.gui.enable;
+
+  # accounts-daemon flags the user as SystemAccount, so GDM hides it from the
+  # user list; its per-user keyfile overrides that heuristic
+  systemd.tmpfiles.rules = lib.mkIf config.gui.enable [
+    "f /var/lib/AccountsService/users/${config.user.username} 0600 root root - [User]\\nSystemAccount=false\\n"
+  ];
   systemd.user.services.mpris-proxy = lib.mkIf (isLinux && config.bluetooth) {
     description = "Mpris proxy";
     after = [
