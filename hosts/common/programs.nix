@@ -21,7 +21,14 @@ in
     dconf.enable = (isLinux && gui.enable);
     virt-manager.enable = (isLinux && gui.enable);
     xwayland.enable = (isLinux && gui.enable);
-    appimage.enable = (isLinux && gui.enable);
+    appimage = {
+      enable = (isLinux && gui.enable);
+      # Proton (Epic launcher AppImage) dlopens the host gnutls for Windows TLS
+      # (schannel); without it every HTTPS call from the game fails with curl 35
+      package = pkgs.appimage-run.override {
+        extraPkgs = pkgs: [ pkgs.gnutls ];
+      };
+    };
     nh = lib.mkIf user.enableHM {
       enable = true;
       flake = "/etc/nixos";
