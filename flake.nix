@@ -18,6 +18,7 @@
         ./flake-modules/hosts.nix
         ./flake-modules/isos.nix
         ./flake-modules/darwin.nix
+        ./flake-modules/templates.nix
       ];
     };
 
@@ -118,6 +119,7 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   nixConfig = {

@@ -44,6 +44,7 @@ let
         inputs.home-manager.nixosModules.home-manager
         inputs.ansync.nixosModules.default
         inputs.disko.nixosModules.disko
+        inputs.nix-flatpak.nixosModules.nix-flatpak
       ]
       ++ extraModules
       ++ [ ../hosts/${name} ];
