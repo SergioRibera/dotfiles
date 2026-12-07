@@ -127,29 +127,17 @@
     };
   };
 
+  # Only applies to whoever consumes this flake and accepts its config; the system
+  # itself reads its caches from nix.settings (hosts/common/default.nix)
   nixConfig = {
     builders-use-substitutes = true;
     extra-substituters = [
-      "https://cache.nixos.org"
       "https://nix-community.cachix.org"
-      "https://fufexan.cachix.org"
-      "https://hyprland.cachix.org"
-      "https://cosmic.cachix.org/"
-      "https://niri.cachix.org"
-      "https://sss.cachix.org"
-      "https://anyrun.cachix.org"
       "https://cache.rustlang-es.org/main"
       "https://cache.sergioribera.rs/main"
     ];
     extra-trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "fufexan.cachix.org-1:LwCDjCJNJQf5XD2BV+yamQIMZfcKWR9ISIFy5curUsY="
-      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-      "cosmic.cachix.org-1:Dya9IyXD4xdBehWjrkPv6rtxpmMdRel02smYzA85dPE="
-      "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-      "sss.cachix.org-1:YI2JMG95LEu62PC7VMz75N7bypEdUz9Z/Il1hkGH4AA="
-      "anyrun.cachix.org-1:pqBobmOjI7nKlsUMV25u9QHa9btJK65/C8vnO3p346s="
       "main:NnVmqBjdfyyL4tGgoTw17lUMDgulJ75+67pOsJupnS4="
       "main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M="
     ];
