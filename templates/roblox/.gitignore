@@ -1,0 +1,8 @@
+/Packages
+/ServerPackages
+/DevPackages
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+sourcemap.json
+.direnv
