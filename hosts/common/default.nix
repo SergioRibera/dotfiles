@@ -67,10 +67,12 @@ in
       extra-substituters = [
         "https://cache.rustlang-es.org/main"
         "https://cache.sergioribera.rs/main"
+        "https://blender-dlss.cachix.org"
       ];
       extra-trusted-public-keys = [
         "main:NnVmqBjdfyyL4tGgoTw17lUMDgulJ75+67pOsJupnS4="
         "main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M="
+        "blender-dlss.cachix.org-1:8ihF5ekCgU4K+5sgRfvM6qz/T4AcnrtV951oL9wXm0I="
       ];
       # flake-registry = "/etc/nix/registry.json";
 

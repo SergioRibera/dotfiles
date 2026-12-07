@@ -120,6 +120,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    # No nixpkgs follows: keeps the store paths its CI pushes to blender-dlss.cachix.org
+    blender-cuda = {
+      url = "github:adithyagenie/blender-cuda-nixos";
+      inputs.flake-parts.follows = "flake-parts";
+    };
   };
 
   nixConfig = {

@@ -5,6 +5,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -21,8 +22,9 @@ in
     environment.systemPackages = with pkgs; [
       # Roblox Studio under Wine
       vinegar
-      # Modeling; the cached build has no CUDA (Cycles renders on CPU, EEVEE on GPU)
-      blender
+      # Modeling: Blender 5.3 with CUDA, OptiX and DLSS viewport denoising,
+      # prebuilt in blender-dlss.cachix.org
+      inputs.blender-cuda.packages.${pkgs.stdenv.hostPlatform.system}.blender_5_3
 
       # Files <-> Studio sync and Luau tooling
       rojo
