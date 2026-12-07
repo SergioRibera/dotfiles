@@ -25,6 +25,8 @@ in
       # Modeling: Blender 5.3 with CUDA, OptiX and DLSS viewport denoising,
       # prebuilt in blender-dlss.cachix.org
       inputs.blender-cuda.packages.${pkgs.stdenv.hostPlatform.system}.blender_5_3
+      # stdio MCP server for the Blender "MCP" extension (localhost:9876)
+      blender-mcp
 
       # Files <-> Studio sync and Luau tooling
       rojo
