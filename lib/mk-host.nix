@@ -43,6 +43,7 @@ let
         inputs.agenix.nixosModules.default
         inputs.home-manager.nixosModules.home-manager
         inputs.ansync.nixosModules.default
+        inputs.ferricast.nixosModules.default
         inputs.disko.nixosModules.disko
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ]

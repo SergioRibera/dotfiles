@@ -107,6 +107,8 @@
       url = "github:SergioRibera/sendling";
       inputs.flake-utils.follows = "fu";
     };
+    # No nixpkgs follows: keeps the store paths CI pushed to cache.sergioribera.rs
+    ferricast.url = "github:SergioRibera/ferricast";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";

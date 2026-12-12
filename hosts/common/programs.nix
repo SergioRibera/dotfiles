@@ -53,5 +53,10 @@ in
       gamescopeSession.enable = games;
     };
     gamemode.enable = games;
+    ferricast = lib.mkIf (isLinux && gui.enable) {
+      enable = true;
+      openFirewall = true;
+      miracast.capabilities = true;
+    };
   };
 }
