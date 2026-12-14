@@ -1223,11 +1223,11 @@
     "wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1736227645,
-        "narHash": "sha256-lSRjg7eyJIzxuFhzrBYXH2HizwhBe/RxiSAVChSEm+w=",
+        "lastModified": 1797281589,
+        "narHash": "sha256-vDduqntulDvCERKv0DDCp9PsGEFQ6m/+ZFdk8E0WCaE=",
         "owner": "SergioRibera",
         "repo": "wallpapers",
-        "rev": "1468223258ba12a95791c0fdbdd58df1cc1a9f1f",
+        "rev": "f50f75ce16c975bf8a9caca745e6aa2c4360eb4e",
         "type": "github"
       },
       "original": {
