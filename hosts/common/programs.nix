@@ -53,6 +53,12 @@ in
       gamescopeSession.enable = games;
     };
     gamemode.enable = games;
+    sendling = lib.mkIf (isLinux && gui.enable) {
+      enable = true;
+      openFirewall = true;
+      # The receiver port fixed in Sendling's settings
+      port = 7251;
+    };
     ferricast = lib.mkIf (isLinux && gui.enable) {
       enable = true;
       openFirewall = true;

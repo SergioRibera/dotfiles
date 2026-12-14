@@ -27,9 +27,9 @@
     #     WiFiDisplayR2.WFDSubelements = "000600111c4400c8";
     #   };
     # };
-    # mdns + miracast (rtsp signaling + wfd p2p) + sendling receiver (fixed in its settings)
+    # mdns + miracast (rtsp signaling + wfd p2p)
     firewall.allowedUDPPorts = [ 5353 7236 ];
-    firewall.allowedTCPPorts = [ 7236 7250 7251 ];
+    firewall.allowedTCPPorts = [ 7236 7250 ];
   };
 
   services.resolved.enable = true;
