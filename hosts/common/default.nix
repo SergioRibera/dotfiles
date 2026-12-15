@@ -21,7 +21,7 @@ in
     ./security.nix
     ./services.nix
     ./audio.nix
-    ./roblox.nix
+    ./blender.nix
   ];
 
   environment.sessionVariables = {
