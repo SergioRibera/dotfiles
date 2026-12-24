@@ -136,12 +136,10 @@
     builders-use-substitutes = true;
     extra-substituters = [
       "https://nix-community.cachix.org"
-      "https://cache.rustlang-es.org/main"
       "https://cache.sergioribera.rs/main"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "main:NnVmqBjdfyyL4tGgoTw17lUMDgulJ75+67pOsJupnS4="
       "main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M="
     ];
   };

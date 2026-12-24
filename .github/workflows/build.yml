@@ -41,7 +41,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             extra-substituters = https://cache.sergioribera.rs/main
-            extra-trusted-public-keys = main:NnVmqBjdfyyL4tGgoTw17lUMDgulJ75+67pOsJupnS4=
+            extra-trusted-public-keys = main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M=
 
       - uses: cachix/cachix-action@v15
         with:
@@ -85,7 +85,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             extra-substituters = https://cache.sergioribera.rs/main
-            extra-trusted-public-keys = main:NnVmqBjdfyyL4tGgoTw17lUMDgulJ75+67pOsJupnS4=
+            extra-trusted-public-keys = main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M=
 
       - uses: cachix/cachix-action@v15
         with:
