@@ -1,4 +1,10 @@
-{ config, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   networking = {
     useDHCP = lib.mkForce false;
@@ -33,6 +39,15 @@
   };
 
   services.resolved.enable = true;
+
+  # Mesh VPN on every installed device; flake-modules/isos.nix turns it off for images
+  services.acequia = {
+    enable = lib.mkDefault true;
+    # The app only where there is a desktop
+    package = lib.mkIf (
+      !config.gui.enable
+    ) inputs.acequia.packages.${pkgs.stdenv.hostPlatform.system}.acequia-node;
+  };
 
   services.cloudflared = {
     enable = config.server-network;

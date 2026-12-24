@@ -15,6 +15,9 @@
     user = config.user.username;
     package = inputs.ansync.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
+  # acequia's rules alone decide what the phones reach here
+  services.acequia.trustInterface = true;
+
   # Prioritize performance over efficiency
   powerManagement.cpuFreqGovernor = "performance";
 

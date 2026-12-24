@@ -45,6 +45,7 @@ let
         inputs.ansync.nixosModules.default
         inputs.ferricast.nixosModules.default
         inputs.sendling.nixosModules.default
+        inputs.acequia.nixosModules.default
         inputs.disko.nixosModules.disko
       ]
       ++ extraModules

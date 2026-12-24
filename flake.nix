@@ -109,6 +109,8 @@
     };
     # No nixpkgs follows: keeps the store paths CI pushed to cache.sergioribera.rs
     ferricast.url = "github:SergioRibera/ferricast";
+    # No nixpkgs follows: the client is built with the nixpkgs its CI tests
+    acequia.url = "github:SergioRibera/acequia";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";

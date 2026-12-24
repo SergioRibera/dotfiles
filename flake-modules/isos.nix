@@ -46,6 +46,7 @@ in
           // (hostLib.mkHostArgs {
             inherit (h) system profile;
             name = h.hostDir or h.name;
+            extraModules = [ { services.acequia.enable = false; } ];
           })
         );
       }) (builtins.filter (h: h.system == system) isoHosts)
