@@ -9,8 +9,6 @@ let
   inherit (config) gui user wm;
   niriEnabled = (builtins.elem "niri" wm.actives);
 
-  wallpapers = "Pictures/Wallpapers";
-
   myPluginsSrc = pkgs.fetchFromGitHub {
     owner = "SergioRibera";
     repo = "my-dms-plugins";
@@ -41,9 +39,6 @@ in
         inputs.dms.homeModules.niri
       ];
 
-      # A path that outlives updates of the input; DMS remembers it
-      home.file.${wallpapers}.source = inputs.wallpapers;
-
       # Only a starting point: DMS owns the file from then on. To keep a change
       # for new machines, copy it back over ./settings.json
       home.activation.seedDmsSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -53,14 +48,15 @@ in
         fi
       '';
 
-      # DMS keeps the wallpaper and its folder in its state, not in the settings
-      home.activation.dmsWallpapers = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      # DMS keeps the wallpaper and its folder in its state, not in the settings:
+      # point them at the current version of the input
+      home.activation.dmsWallpapers = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         for STATE in \
           ${config.home.homeDirectory}/.local/state/DankMaterialShell/session.json \
           ${config.home.homeDirectory}/.cache/DankMaterialShell/cache.json
         do
           if [ -e "$STATE" ] && grep -q '/nix/store/[^/"]*-source' "$STATE"; then
-            run sed -i 's#/nix/store/[^/"]*-source#${config.home.homeDirectory}/${wallpapers}#g' "$STATE"
+            run sed -i 's#/nix/store/[^/"]*-source#${inputs.wallpapers}#g' "$STATE"
           fi
         done
       '';
