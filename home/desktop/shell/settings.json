@@ -595,7 +595,7 @@
   "desktopWidgetInstances": [],
   "desktopWidgetGroups": [],
   "builtInPluginSettings": {},
-  "clipboardEnterToPaste": false,
+  "clipboardEnterToPaste": true,
   "launcherPluginVisibility": {},
   "launcherPluginOrder": [],
   "configVersion": 42,
@@ -858,5 +858,6 @@
   "blurBorderSeeded": true,
   "dmsWindowsFloatingSeeded": [
     "niri"
-  ]
+  ],
+  "clipboardClickToPaste": true
 }

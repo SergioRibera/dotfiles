@@ -9,6 +9,8 @@ let
   inherit (config) gui user wm;
   niriEnabled = (builtins.elem "niri" wm.actives);
 
+  wallpapers = "Pictures/Wallpapers";
+
   myPluginsSrc = pkgs.fetchFromGitHub {
     owner = "SergioRibera";
     repo = "my-dms-plugins";
@@ -39,15 +41,28 @@ in
         inputs.dms.homeModules.niri
       ];
 
-      home.activation.copyDmsSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        SOURCE=${./settings.json}
-        TARGET_FOLDER=${config.home.homeDirectory}/.config/DankMaterialShell
-        TARGET=$TARGET_FOLDER/settings.json
+      # A path that outlives updates of the input; DMS remembers it
+      home.file.${wallpapers}.source = inputs.wallpapers;
 
-        $DRY_RUN_CMD mkdir -p $TARGET_FOLDER
-        if [ ! -f "$TARGET" ] || ! cmp -s "$SOURCE" "$TARGET"; then
-          $DRY_RUN_CMD cp -f "$SOURCE" "$TARGET"
+      # Only a starting point: DMS owns the file from then on. To keep a change
+      # for new machines, copy it back over ./settings.json
+      home.activation.seedDmsSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        TARGET=${config.home.homeDirectory}/.config/DankMaterialShell/settings.json
+        if [ ! -e "$TARGET" ]; then
+          run install -Dm644 ${./settings.json} "$TARGET"
         fi
+      '';
+
+      # DMS keeps the wallpaper and its folder in its state, not in the settings
+      home.activation.dmsWallpapers = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        for STATE in \
+          ${config.home.homeDirectory}/.local/state/DankMaterialShell/session.json \
+          ${config.home.homeDirectory}/.cache/DankMaterialShell/cache.json
+        do
+          if [ -e "$STATE" ] && grep -q '/nix/store/[^/"]*-source' "$STATE"; then
+            run sed -i 's#/nix/store/[^/"]*-source#${config.home.homeDirectory}/${wallpapers}#g' "$STATE"
+          fi
+        done
       '';
 
       programs.dank-material-shell = {
