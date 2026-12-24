@@ -32,7 +32,7 @@
       fastfetch
     ]
     ++ pkgs.lib.optionals (config.nvim.complete) [
-      claude-code
+      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
       gh
       python3
       wrkflw

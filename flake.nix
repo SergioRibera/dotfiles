@@ -111,6 +111,8 @@
     ferricast.url = "github:SergioRibera/ferricast";
     # No nixpkgs follows: the client is built with the nixpkgs its CI tests
     acequia.url = "github:SergioRibera/acequia";
+    # No nixpkgs follows: keeps the store paths its CI pushes to claude-code.cachix.org
+    claude-code.url = "github:sadjow/claude-code-nix";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";

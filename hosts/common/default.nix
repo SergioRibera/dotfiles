@@ -68,11 +68,13 @@ in
         "https://nix-community.cachix.org"
         "https://cache.sergioribera.rs/main"
         "https://blender-dlss.cachix.org"
+        "https://claude-code.cachix.org"
       ];
       extra-trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "main:vFI3N1JP9edRFwBwdk9ebUKTIPWK9R1ECbkdA7Q593M="
         "blender-dlss.cachix.org-1:8ihF5ekCgU4K+5sgRfvM6qz/T4AcnrtV951oL9wXm0I="
+        "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
       ];
       # flake-registry = "/etc/nix/registry.json";
 
