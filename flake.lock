@@ -244,11 +244,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797359697,
-        "narHash": "sha256-BKu6gKbVeQpW58YQ4sTyHhEv+rmVJQ3BZF6UOOhyzBU=",
+        "lastModified": 1798090844,
+        "narHash": "sha256-gcyX81fDqkPH5TWmcZLLGmK031kXzDweoO3NpOFPkcQ=",
         "owner": "SergioRibera",
         "repo": "ferricast",
-        "rev": "a8b6041973b7c4454d4204901b689c073e80d6fb",
+        "rev": "6620f691c52a7156d95fbb4ad0abe29e212b3238",
         "type": "github"
       },
       "original": {
