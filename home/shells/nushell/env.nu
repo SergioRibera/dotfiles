@@ -18,7 +18,7 @@ if "HOME" in $env {
 }
 
 do --env {
-    let ssh_agent_file = $"/tmp/ssh-agent-($env.USER? | default $env.USER).nuon"
+    let ssh_agent_file = $"/tmp/ssh-agent-($env.USER? | default (whoami)).nuon"
 
     if ($ssh_agent_file | path exists) {
         let ssh_agent_env = open ($ssh_agent_file)

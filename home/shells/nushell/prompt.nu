@@ -11,11 +11,10 @@ def is_ssh_session [] {
 }
 
 def custom_path [] {
-  let curr = pwd | str replace -r "/home/\\w+" "~" | split row "/"
-  let start = if ($curr | length) > 1 { "/" } else { "" }
-  let curr = if ($curr | length) > 1 { $curr | skip } else { $curr }
+  let parts = pwd | str replace -r '^/home/[^/]+' '~' | split row "/"
+  let last = ($parts | length) - 1
 
-  return $"($start)($curr | reverse | enumerate | each {|p| if $p.index != 0 { str substring 0..1 item } else { $p }} | get item | reverse | str join '/')"
+  $parts | enumerate | each {|p| if $p.index < $last { $p.item | str substring 0..1 } else { $p.item } } | str join "/"
 }
 
 def git_prompt [] {
@@ -101,7 +100,7 @@ def prompt_status [indicator_ty: string] {
       "blue"
     }
 
-    let indicator = match indicator_ty {
+    let indicator = match $indicator_ty {
       "vi" => ":", # Vim Insert
       "vn" => ">", # Vim Normal
       "ml" => ":::", # Multiline

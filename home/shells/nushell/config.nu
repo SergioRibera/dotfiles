@@ -30,7 +30,7 @@ export def gundo [count?: int] {
   if ($count == null) {
     git reset --soft HEAD~1
   } else {
-    git reset --soft HEAD~$count
+    git reset --soft $"HEAD~($count)"
   }
 }
 
@@ -41,7 +41,7 @@ export def get-output [reason: string] {
     return []
   }
   let outputs = if $env.XDG_SESSION_DESKTOP == "sway" {
-    swaymsg -r -t get_outputs | from json | values | each {|el| { name: $el.name, display: $"($el.id) (ansi purple)($el.name)(ansi reset) - (ansi blue)($el.make)(ansi reset)" }}
+    swaymsg -r -t get_outputs | from json | each {|el| { name: $el.name, display: $"($el.id) (ansi purple)($el.name)(ansi reset) - (ansi blue)($el.make)(ansi reset)" }}
   } else {
     niri msg --json outputs | from json | values | each {|el| { name: $el.name, display: $"(ansi purple)($el.name)(ansi reset) - (ansi blue)($el.make)(ansi reset)" }}
   }
@@ -54,16 +54,26 @@ export def mirror-screen [] {
   wl-mirror -c --fullscreen-output $output $outputMirror
 }
 
-def _direnv [] {
-  let rc_file = $"(pwd)/.envrc" | path exists
-  if (which direnv | is-empty) or not $rc_file or ("IN_NIX_SHELL" in $env) {
+def --env _direnv [] {
+  # A nix shell opened by hand keeps its own environment; one loaded by direnv
+  # sets IN_NIX_SHELL too, and has to be unloaded when leaving the directory.
+  let manual_nix_shell = ("IN_NIX_SHELL" in $env) and ("DIRENV_DIFF" not-in $env)
+  if (which direnv | is-empty) or $manual_nix_shell {
     return
   }
 
-  direnv export json | from json | default {} | load-env
-  if 'ENV_CONVERSIONS' in $env and 'PATH' in $env.ENV_CONVERSIONS {
-    $env.PATH = do $env.ENV_CONVERSIONS.PATH.from_string $env.PATH
+  let result = direnv export json | complete
+  if $result.exit_code != 0 {
+    print -e ($result.stderr | str trim)
   }
+
+  let changes = $result.stdout | from json | default {} | transpose name value
+  # direnv marks the variables to remove with null
+  for change in ($changes | where value == null) {
+    hide-env --ignore-errors $change.name
+  }
+  $changes | where value != null | reduce --fold {} {|it, acc| $acc | insert $it.name $it.value } | load-env
+  $env.PATH = ($env.PATH | split row (char esep))
 }
 
 $env.config = {
@@ -83,7 +93,7 @@ $env.config = {
 
   hooks: {
       env_change: {
-          pre_prompt: [ _direnv ]
+          PWD: [ {|| _direnv } ]
       }
   }
 }
@@ -102,5 +112,4 @@ $env.config.keybindings ++= [
   }
 ]
 
-source ./carapace.nu
 source ./ggit.nu

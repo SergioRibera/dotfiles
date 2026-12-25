@@ -50,7 +50,7 @@ def "ggit list" [] {
 
 def "ggit add" [root: path] {
     let config_path = $"($env.GGIT_CONFIG_DIR)/paths"
-    let paths = get_paths | append (fd -H -t d ".git$" $root | lines | each {|p| $p | path dirname}) | uniq
+    let paths = get_paths | append (fd -H -t d '^\.git$' $root | lines | each {|p| $p | path dirname}) | uniq
 
     $paths | save -f $config_path
 }
@@ -81,5 +81,6 @@ def "ggit dyn" [] {
         let branch = git -C $p rev-parse --abbrev-ref HEAD
         $" - ($p) 󰘬 (ansi magenta)($branch)(ansi reset)"
     } | input list --index --fuzzy "Select the repo to see status:")
+    if $p == null { return }
     show_stats ($paths | get $p)
 }

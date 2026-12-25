@@ -24,9 +24,6 @@ in
       configFile."nushell/ggit.nu" = lib.mkIf (config.shell.name == "nushell") {
         source = ./ggit.nu;
       };
-      configFile."nushell/carapace.nu" = lib.mkIf (config.shell.name == "nushell") {
-        source = ./carapace.nu;
-      };
     };
     programs.nushell = {
       enable = (shell.name == "nushell");
