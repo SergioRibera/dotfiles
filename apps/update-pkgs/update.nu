@@ -1,105 +1,68 @@
 def get-latest-commit [owner: string, repo: string] {
-    let github_api = $"https://api.github.com/repos/($owner)/($repo)/commits/HEAD"
-    let response = (http get $github_api)
-    $response.sha
+    http get $"https://api.github.com/repos/($owner)/($repo)/commits/HEAD" | get sha
 }
 
 def get-latest-release [owner: string, repo: string] {
-    let github_api = $"https://api.github.com/repos/($owner)/($repo)/releases/latest"
-    let response = (http get -e $github_api)
-    if (($response | get -i status | is-not-empty) and ($response.status == 404)) or ($response | get -i tag_name | is-empty) {
-        return null
-    }
-    $response.tag_name
+    http get -e $"https://api.github.com/repos/($owner)/($repo)/releases/latest" | get -o tag_name
 }
 
-def download-cargo-lock [owner: string, repo: string, rev: string] {
-    let raw_url = $"https://raw.githubusercontent.com/($owner)/($repo)/($rev)/Cargo.lock"
-    let response = (http get -e $raw_url)
-    if ($response == "404: Not Found") {
-        return ""
-    }
-    $response
-}
-
+# Same hash fetchFromGitHub checks: the unpacked archive, in SRI form
 def calculate-hash [owner: string, repo: string, rev: string] {
-    let hash = (nix-prefetch-url --type sha256 $"https://github.com/($owner)/($repo)/archive/($rev).tar.gz")
-    $hash
+    let url = $"https://github.com/($owner)/($repo)/archive/($rev).tar.gz"
+    nix store prefetch-file --json --unpack --name source $url | from json | get hash
+}
+
+def first-match [content: string, pattern: string] {
+    $content | parse -r $pattern | get -o 0.value
 }
 
 def update-nix-file [file: string] {
-    let content = (open $file)
-    let lines = ($content | lines)
-    let owners = ($lines | parse -r 'owner = "(?P<owner>.*?)";')
-    let repos = ($lines | parse -r 'repo = "(?P<repo>.*?)";')
+    let content = (open --raw $file | decode utf-8)
+    let owner = (first-match $content 'owner = "(?P<value>[^"]+)";')
+    let repo = (first-match $content 'repo = "(?P<value>[^"]+)";')
+    let version = (first-match $content 'version = "(?P<value>[^"]+)";')
 
-    if ($owners | is-empty) and ($repos | is-empty) {
-        print $"The process not apply for ($file)"
+    if $owner == null or $repo == null or $version == null {
+        print $"Skipped ($file): not a GitHub package"
         return
     }
 
-    # Extraer información del archivo
-    let owner = ($owners
-        | get owner
-        | first)
-
-    let repo = ($repos
-        | get repo
-        | first)
-
-    # Determinar si usa version o commit
-    let uses_version = ($content | str contains "version =")
-
-    mut is_tag = false
-    # Obtener nueva versión o commit
-    let new_rev = if $uses_version {
-        let latest_release = (get-latest-release $owner $repo)
-        if $latest_release == null {
-            (get-latest-commit $owner $repo)
-        } else {
-            $is_tag = true
-            $latest_release
-        }
-    } else {
-        (get-latest-commit $owner $repo)
+    # A package pinned to a commit follows the default branch, the rest follow releases
+    let by_commit = $version =~ '^[0-9a-f]{40}$'
+    let rev = if $by_commit { get-latest-commit $owner $repo } else { get-latest-release $owner $repo }
+    if $rev == null {
+        print $"Skipped ($file): ($owner)/($repo) has no releases"
+        return
     }
 
-    # Calcular nuevo hash
-    let new_hash = (calculate-hash $owner $repo $new_rev)
+    let new_version = if $by_commit { $rev } else { $rev | str replace -r '^v' '' }
+    if $new_version == $version {
+        print $"Up to date ($file)"
+        return
+    }
 
-    # Actualizar el archivo
-    mut updated_content = ($content
-        | str replace --regex 'version = "[^"]+";' $"version = \"($new_rev)\";"
-        | str replace --regex 'rev = "[^"]+";' $"rev = \"($new_rev)\";"
-        | str replace --regex 'sha256 = "sha256-[^"]+"' $"sha256 = \"sha256-($new_hash)\"")
+    # Only the first match of each: the package's own source comes before any other
+    let hash = (calculate-hash $owner $repo $rev)
+    mut updated = ($content
+        | str replace -r 'version = "[^"]+";' $"version = \"($new_version)\";"
+        | str replace -r 'rev = "[0-9a-f]{40}";' $"rev = \"($rev)\";"
+        | str replace -r '\b(sha256|hash) = "[^"]+";' $"${1} = \"($hash)\";")
 
-    # Manejar Cargo.lock si existe
     if ($content | str contains "cargoLock = {") {
-        let new_rev = if $is_tag {
-            $"refs/tags/($new_rev)"
-        } else {
-            $new_rev
-        }
-        let cargo_lock = (download-cargo-lock $owner $repo $new_rev)
-        if ($cargo_lock | is-not-empty) {
-            let cargo_lock_path = ($file | path dirname | path join "Cargo.lock")
-            $cargo_lock | save -f $cargo_lock_path
-            let cargo_hash = (nix-hash --flat --sri --type sha256 $cargo_lock_path)
-            $updated_content = ($updated_content | str replace --regex 'cargoHash = "[^"]+";' $"cargoHash = \"($cargo_hash)\";")
-        }
+        let lock_url = $"https://raw.githubusercontent.com/($owner)/($repo)/($rev)/Cargo.lock"
+        http get --raw $lock_url | save -f ($file | path dirname | path join "Cargo.lock")
+    } else if ($content | str contains "cargoHash = ") {
+        # The hash of the vendored crates is only known by building them
+        $updated = ($updated | str replace -r 'cargoHash = "[^"]*";' 'cargoHash = "";')
+        print $"($file): build it and set cargoHash to the hash nix reports"
     }
 
-    # Guardar cambios
-    $updated_content | save -f $file
-
-    echo $"Updated ($file) to version/commit ($new_rev)"
+    $updated | save -f $file
+    print $"Updated ($file) to ($new_version)"
 }
 
-# Función principal
 def main [] {
-    let nix_files = (fd -e nix -E "scenefx/default.nix" ".*" pkgs | lines)
-    for file in $nix_files {
-        print $"Try process ($file)"
+    for file in (fd -e nix . pkgs | lines) {
         update-nix-file $file
     }
 }
