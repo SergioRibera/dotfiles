@@ -1224,11 +1224,11 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1798090443,
-        "narHash": "sha256-L5aYp3+3CWRJQ1kGQDrxt03O7kGsKopoB0Eh8nAks9c=",
+        "lastModified": 1798319164,
+        "narHash": "sha256-M51xsZH9JKnE5pEeiuIfVudBcbhZARFkC1TchGHUmzk=",
         "owner": "SergioRibera",
         "repo": "sendling",
-        "rev": "4827c56b915b4b3c149b997d5c4fdfcceceb55ce",
+        "rev": "b23be14477b29d54e450f3482444813a2dc48867",
         "type": "github"
       },
       "original": {
