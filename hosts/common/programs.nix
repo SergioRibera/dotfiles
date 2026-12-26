@@ -59,6 +59,8 @@ in
       # The receiver port fixed in Sendling's settings
       port = 7251;
     };
+    # The broker and the MCP bridge to what the installed apps can do
+    app-actions.enable = isLinux && gui.enable;
     ferricast = lib.mkIf (isLinux && gui.enable) {
       enable = true;
       openFirewall = true;

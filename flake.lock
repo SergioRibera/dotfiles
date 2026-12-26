@@ -66,6 +66,26 @@
         "type": "github"
       }
     },
+    "app-actions": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798319042,
+        "narHash": "sha256-tuPceZctdqqfESkpHIUpS5RSro4UUddM6o/kWrFxvdk=",
+        "owner": "app-actions",
+        "repo": "app-actions",
+        "rev": "d4392b3b093a67a08ddf3ed13881b71daf2e7647",
+        "type": "github"
+      },
+      "original": {
+        "owner": "app-actions",
+        "repo": "app-actions",
+        "type": "github"
+      }
+    },
     "blender-cuda": {
       "inputs": {
         "flake-parts": [
@@ -1019,6 +1039,7 @@
         "acequia": "acequia",
         "agenix": "agenix",
         "ansync": "ansync",
+        "app-actions": "app-actions",
         "blender-cuda": "blender-cuda",
         "claude-code": "claude-code",
         "codebase-mm-mcp": "codebase-mm-mcp",

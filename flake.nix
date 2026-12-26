@@ -107,6 +107,10 @@
       url = "github:SergioRibera/sendling";
       inputs.flake-utils.follows = "fu";
     };
+    app-actions = {
+      url = "github:app-actions/app-actions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # No nixpkgs follows: keeps the store paths CI pushed to cache.sergioribera.rs
     ferricast.url = "github:SergioRibera/ferricast";
     # No nixpkgs follows: the client is built with the nixpkgs its CI tests
