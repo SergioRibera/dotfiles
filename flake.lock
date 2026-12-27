@@ -9,11 +9,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798263839,
-        "narHash": "sha256-KzY3Al0SaZwnUM238PxAsT1+SvaOTXhjH+Wmiarm/Vw=",
+        "lastModified": 1798353054,
+        "narHash": "sha256-hTQcNPa2jfGbrajAlazqy77/WTVPJT62myZ8RpITbrY=",
         "owner": "SergioRibera",
         "repo": "acequia",
-        "rev": "fac62eea2c47e3881676bf2f013a691c1780fdd9",
+        "rev": "e919a3d0c0ba76b4890ae23d3dabea78c14eafe7",
         "type": "github"
       },
       "original": {
