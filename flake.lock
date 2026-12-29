@@ -73,11 +73,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798497946,
-        "narHash": "sha256-swBiD3ObrIYORFIQMfVcgknwyXkF6SXuQ8vbCOywdJU=",
+        "lastModified": 1798527801,
+        "narHash": "sha256-AQlOLf25RUX5RZ3PCwXjZ8etR/2LOnUH8veAZd9rrXk=",
         "owner": "app-actions",
         "repo": "app-actions",
-        "rev": "dad08969b9f55d23e1ee72b49fef505bce958842",
+        "rev": "e651bb1946781ddcb4398cdfc0052d842c6cccf5",
         "type": "github"
       },
       "original": {
