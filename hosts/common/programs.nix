@@ -23,6 +23,8 @@ in
     xwayland.enable = (isLinux && gui.enable);
     appimage = {
       enable = (isLinux && gui.enable);
+      # The kernel hands every AppImage to appimage-run, so they open by themselves
+      binfmt = (isLinux && gui.enable);
       # Proton (Epic launcher AppImage) dlopens the host gnutls for Windows TLS
       # (schannel); without it every HTTPS call from the game fails with curl 35
       package = pkgs.appimage-run.override {
